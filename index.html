@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<title>Restaurant POS — WordPress Point of Sale Plugin for Restaurants</title>
+<meta name="description" content="Restaurant POS is a complete Point of Sale system for WordPress. Manage tables, kitchen display, takeaway orders, receipts and more. No WooCommerce required. $49 one-time.">
+<meta name="keywords" content="restaurant POS, WordPress POS plugin, point of sale WordPress, restaurant management, kitchen display system, WordPress restaurant plugin">
+<meta name="author" content="Bahaa Dev">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Restaurant POS — WordPress Plugin">
+<meta property="og:description" content="Complete POS system for restaurants. Tables, kitchen display, takeaway, receipts. No WooCommerce needed. $49 one-time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bahaadev.github.io/restaurant-pos/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Restaurant POS — WordPress Plugin">
+<meta name="twitter:description" content="Complete POS system for restaurants built on WordPress. $49 one-time payment.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+<!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Restaurant POS",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "WordPress",
+  "offers": {
+    "@type": "Offer",
+    "price": "49",
+    "priceCurrency": "USD"
+  },
+  "description": "Complete Point of Sale system for restaurants built on WordPress. Manage tables, orders, kitchen display, takeaway, receipts and more.",
+  "author": {
+    "@type": "Person",
+    "name": "Bahaa Dev"
+  }
+}
+</script>
+
+<style>
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:        #0a0a0f;
+  --ink-2:      #1a1a2e;
+  --ink-3:      #2d2d44;
+  --muted:      #6b6b8a;
+  --ghost:      #a0a0b8;
+  --paper:      #f8f7f4;
+  --paper-2:    #f0efe9;
+  --white:      #ffffff;
+  --amber:      #f59e0b;
+  --amber-dark: #d97706;
+  --amber-glow: rgba(245,158,11,0.15);
+  --blue:       #2563eb;
+  --green:      #16a34a;
+  --red:        #dc2626;
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.1), 0 2px 8px rgba(0,0,0,.06);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.08);
+  --shadow-xl: 0 40px 100px rgba(0,0,0,.16);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; }
+
+.label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section { padding: 100px 0; }
+
+/* ── NAV ──────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: background .3s, box-shadow .3s;
+}
+nav.scrolled {
+  background: rgba(248,247,244,.94);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: var(--amber);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--amber-dark); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--ink-2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.btn-amber {
+  background: var(--amber);
+  color: var(--ink);
+}
+.btn-amber:hover {
+  background: var(--amber-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245,158,11,.35);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink-3);
+}
+.btn-outline:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-lg {
+  padding: 16px 36px;
+  font-size: 17px;
+  border-radius: var(--radius-lg);
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(245,158,11,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(37,99,235,.08) 0%, transparent 50%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,158,11,.15);
+  border: 1px solid rgba(245,158,11,.3);
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--amber);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .6; transform: scale(1.3); }
+}
+
+.hero-title {
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.08;
+  margin-bottom: 24px;
+}
+
+.hero-title .highlight {
+  color: var(--amber);
+  position: relative;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,.6);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.price-tag {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 8px 20px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-md);
+}
+.price-tag .amount {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+}
+.price-tag .note {
+  font-size: 11px;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+}
+
+/* Hero visual — mock POS screen */
+.hero-visual {
+  position: relative;
+}
+
+.mock-screen {
+  background: #0f1117;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255,255,255,.1);
+  padding: 20px;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.6),
+    0 0 0 1px rgba(255,255,255,.05);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mock-dot:nth-child(1) { background: #ff5f56; }
+.mock-dot:nth-child(2) { background: #ffbd2e; }
+.mock-dot:nth-child(3) { background: #27c93f; }
+.mock-title { margin-left: auto; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: rgba(255,255,255,.5); }
+
+.mock-body { display: grid; grid-template-columns: 1fr 180px; gap: 12px; }
+
+.mock-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.mock-product {
+  background: #1c1f2e;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.06);
+  transition: border-color .2s;
+}
+.mock-product:hover { border-color: var(--amber); }
+
+.mock-product-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  margin: 0 auto 6px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mock-product-name { font-size: 10px; color: rgba(255,255,255,.7); font-weight: 500; }
+.mock-product-price { font-size: 11px; color: var(--amber); font-weight: 700; margin-top: 2px; }
+
+.mock-cart {
+  background: #1c1f2e;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mock-cart-title { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.8); font-family: var(--font-display); }
+.mock-cart-item { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+.mock-cart-item span:first-child { color: rgba(255,255,255,.6); }
+.mock-cart-item span:last-child { color: var(--amber); font-weight: 700; }
+.mock-divider { height: 1px; background: rgba(255,255,255,.06); }
+.mock-total { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
+.mock-total span:first-child { color: rgba(255,255,255,.9); font-family: var(--font-display); }
+.mock-total span:last-child { color: var(--white); }
+.mock-pay-btn {
+  background: var(--amber);
+  color: var(--ink);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: var(--font-display);
+  cursor: pointer;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Kitchen badge floating */
+.kitchen-badge {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  background: #0f1117;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-lg);
+  animation: float 6s ease-in-out infinite .5s;
+}
+.kitchen-badge-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+.kitchen-badge span { font-size: 12px; color: rgba(255,255,255,.8); font-weight: 500; }
+
+.takeaway-badge {
+  position: absolute;
+  bottom: -12px;
+  left: -20px;
+  background: #1c1f2e;
+  border: 1px solid #3b82f6;
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #93c5fd;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  animation: float 6s ease-in-out infinite 1s;
+}
+
+/* ── STATS BAR ────────────────────────────────────────────── */
+#stats {
+  padding: 0;
+  background: var(--amber);
+}
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  divide-x: 1px solid rgba(0,0,0,.1);
+}
+.stat-item {
+  padding: 32px 24px;
+  text-align: center;
+  border-right: 1px solid rgba(0,0,0,.1);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 13px; color: rgba(10,10,15,.6); font-weight: 500; }
+
+/* ── FEATURES ─────────────────────────────────────────────── */
+#features { background: var(--paper); }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-header h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  margin: 12px 0 16px;
+  color: var(--ink);
+}
+.section-header p {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  border: 1px solid rgba(0,0,0,.06);
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transition: transform .25s;
+  transform-origin: left;
+}
+.feature-card:hover {
+  border-color: rgba(245,158,11,.3);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.feature-card:hover::before { transform: scaleX(1); }
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--amber-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.feature-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.feature-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Featured card */
+.feature-card.featured {
+  background: var(--ink);
+  border-color: transparent;
+  grid-column: span 1;
+}
+.feature-card.featured::before { background: var(--amber); }
+.feature-card.featured h3 { color: var(--white); }
+.feature-card.featured p { color: rgba(255,255,255,.55); }
+.feature-card.featured .feature-icon { background: rgba(245,158,11,.2); }
+
+/* ── HOW IT WORKS ─────────────────────────────────────────── */
+#how {
+  background: var(--paper-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.how-steps { display: flex; flex-direction: column; gap: 0; }
+
+.step {
+  display: flex;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  cursor: pointer;
+  transition: all .2s;
+}
+.step:last-child { border-bottom: none; }
+.step:hover .step-num { background: var(--amber); color: var(--ink); }
+
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--paper-2);
+  border: 2px solid rgba(0,0,0,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink-3);
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.step-num.active { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.step-content h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+.step-content p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Kitchen mock */
+.kitchen-mock {
+  background: #0f1117;
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255,255,255,.07);
+}
+
+.kitchen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.kitchen-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+}
+.kitchen-tabs { display: flex; gap: 8px; }
+.kitchen-tab {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.5);
+}
+.kitchen-tab.active { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+
+.kitchen-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.kitchen-col-head {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 6px 0 10px;
+  border-bottom: 2px solid;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kitchen-col-head.hold { color: #ef4444; border-color: #ef4444; }
+.kitchen-col-head.prep { color: #3b82f6; border-color: #3b82f6; }
+.kitchen-col-head.done { color: #22c55e; border-color: #22c55e; }
+.kcol-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  font-size: 10px; font-weight: 900;
+}
+.hold .kcol-count { background: #ef4444; color: #fff; }
+.prep .kcol-count { background: #3b82f6; color: #fff; }
+.done .kcol-count { background: #22c55e; color: #fff; }
+
+.k-card {
+  background: #1c1f2e;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255,255,255,.05);
+}
+.k-card-head { padding: 8px 10px; }
+.k-card-head.yellow { background: #f59e0b; }
+.k-card-head.blue { background: #2563eb; }
+.k-card-head.green { background: #1c2e1c; }
+.k-card-num { font-size: 14px; font-weight: 900; font-family: var(--font-display); color: #1a1a2e; }
+.k-card-head.green .k-card-num { color: #22c55e; }
+.k-card-table { font-size: 10px; color: rgba(26,26,46,.7); font-weight: 600; }
+.k-card-head.green .k-card-table { color: rgba(34,197,94,.7); }
+.k-card-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.k-item { display: flex; align-items: center; gap: 6px; font-size: 10px; }
+.k-qty {
+  width: 22px; height: 22px; border-radius: 5px;
+  background: rgba(255,255,255,.06);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 10px;
+  color: #f59e0b;
+}
+.k-name { color: rgba(255,255,255,.75); }
+.k-done-btn {
+  width: 100%; padding: 6px;
+  background: #16a34a; border: none;
+  font-size: 10px; font-weight: 800;
+  color: #fff; font-family: var(--font-display);
+  cursor: pointer;
+}
+
+/* ── ROLES ────────────────────────────────────────────────── */
+#roles { background: var(--white); }
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.role-card {
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.role-card.admin { background: var(--ink); }
+.role-card.cashier { background: var(--amber); }
+.role-card.kitchen { background: var(--paper-2); border: 1px solid rgba(0,0,0,.08); }
+
+.role-emoji { font-size: 40px; margin-bottom: 16px; display: block; }
+.role-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.role-card.admin h3, .role-card.admin p { color: var(--white); }
+.role-card.admin p { color: rgba(255,255,255,.55); }
+.role-card.cashier h3, .role-card.cashier p { color: var(--ink); }
+.role-card.cashier p { color: rgba(10,10,15,.6); }
+.role-card.kitchen h3 { color: var(--ink); }
+.role-card.kitchen p { color: var(--muted); }
+.role-card p { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+
+.role-perms { display: flex; flex-direction: column; gap: 8px; }
+.perm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.perm-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0;
+}
+.perm.yes .perm-icon { background: rgba(22,163,74,.2); color: var(--green); }
+.perm.no  .perm-icon { background: rgba(220,38,38,.15); color: var(--red); }
+.role-card.admin   .perm { color: rgba(255,255,255,.8); }
+.role-card.cashier .perm { color: rgba(10,10,15,.7); }
+.role-card.kitchen .perm { color: var(--ink-3); }
+
+/* ── PRICING ──────────────────────────────────────────────── */
+#pricing {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+#pricing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(245,158,11,.08) 0%, transparent 60%);
+}
+
+.pricing-card {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 0 auto;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-xl);
+  padding: 56px 48px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.pricing-badge {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.pricing-price {
+  margin-bottom: 8px;
+}
+.pricing-price .currency {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: rgba(255,255,255,.6);
+  vertical-align: top;
+  margin-top: 12px;
+  display: inline-block;
+}
+.pricing-price .amount {
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+}
+.pricing-price .period {
+  font-size: 16px;
+  color: rgba(255,255,255,.4);
+  margin-left: 4px;
+}
+
+.pricing-note {
+  font-size: 14px;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 40px;
+}
+
+.pricing-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+.pricing-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(255,255,255,.8);
+}
+.pricing-feature::before {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: rgba(22,163,74,.25);
+  color: #4ade80;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pricing-cta { display: flex; flex-direction: column; gap: 12px; }
+.pricing-cta .btn { justify-content: center; }
+.pricing-cta .sub-note { font-size: 12px; color: rgba(255,255,255,.3); }
+
+/* ── FAQ ──────────────────────────────────────────────────── */
+#faq { background: var(--paper); }
+
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0,0,0,.06);
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  gap: 16px;
+  transition: color .2s;
+}
+.faq-q:hover { color: var(--amber-dark); }
+.faq-arrow {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--paper-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+  transition: transform .25s, background .2s;
+}
+.faq-item.open .faq-arrow { transform: rotate(45deg); background: var(--amber); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease, padding .3s;
+  padding: 0 24px;
+}
+.faq-a p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+.faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+
+/* ── CONTACT ──────────────────────────────────────────────── */
+#contact { background: var(--paper-2); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 12px 0 16px;
+}
+.contact-info p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: color .2s;
+}
+.contact-link:hover { color: var(--amber-dark); }
+.contact-link-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+.contact-link-text strong { display: block; font-weight: 600; font-size: 15px; }
+.contact-link-text span { font-size: 13px; color: var(--muted); }
+
+.contact-form {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(0,0,0,.05);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(0,0,0,.1);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--paper);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(245,158,11,.15);
+  background: var(--white);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  background: rgba(22,163,74,.08);
+  border-radius: var(--radius-md);
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 48px 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-logo span {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 14px;
+  color: rgba(255,255,255,.4);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--amber); }
+.footer-copy { font-size: 13px; color: rgba(255,255,255,.3); }
+
+/* ── SCROLL ANIMATIONS ────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+.reveal-delay-5 { transition-delay: .5s; }
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .how-grid { grid-template-columns: 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .kitchen-cols { grid-template-columns: 1fr; }
+  .kitchen-mock { display: none; }
+  section { padding: 72px 0; }
+}
+
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .pricing-card { padding: 36px 24px; }
+  .pricing-price .amount { font-size: 64px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span>🍽</span>
+        Restaurant POS
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#pricing" class="btn btn-amber" style="padding:10px 20px;font-size:14px;">Get Plugin — $49</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">WordPress Plugin — v1.0.0</div>
+        <h1 class="hero-title">
+          The POS your<br>
+          <span class="highlight">restaurant</span><br>
+          deserves
+        </h1>
+        <p class="hero-sub">
+          Complete Point of Sale system built natively for WordPress.
+          Tables, kitchen display, takeaway, receipts — no WooCommerce required.
+        </p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-amber btn-lg">Download </a>
+          <div class="price-tag">
+            <span class="amount">$49</span>
+            <span class="note">One-time payment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="mock-screen">
+          <div class="mock-bar">
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+            <div class="mock-title">POS — Table 3</div>
+          </div>
+          <div class="mock-body">
+            <div class="mock-products">
+              <div class="mock-product">
+                <div class="mock-product-img">🍕</div>
+                <div class="mock-product-name">Pizza</div>
+                <div class="mock-product-price">$12</div>
+              </div>
+              <div class="mock-product">
+                <div class="mock-product-img">🍔</div>
+                <div class="mock-product-name">Burger</div>
+                <div class="mock-product-price">$9</div>
+              </div>
+              <div class="mock-product">
+                <div class="mock-product-img">🥗</div>
+                <div class="mock-product-name">Salad</div>
+                <div class="mock-product-price">$7</div>
+              </div>
+              <div class="mock-product">
+                <div class="mock-product-img">🍝</div>
+                <div class="mock-product-name">Pasta</div>
+                <div class="mock-product-price">$11</div>
+              </div>
+              <div class="mock-product">
+                <div class="mock-product-img">🥤</div>
+                <div class="mock-product-name">Drink</div>
+                <div class="mock-product-price">$4</div>
+              </div>
+              <div class="mock-product">
+                <div class="mock-product-img">🍰</div>
+                <div class="mock-product-name">Cake</div>
+                <div class="mock-product-price">$6</div>
+              </div>
+            </div>
+            <div class="mock-cart">
+              <div class="mock-cart-title">Cart</div>
+              <div class="mock-cart-item"><span>Pizza ×2</span><span>$24</span></div>
+              <div class="mock-cart-item"><span>Burger ×1</span><span>$9</span></div>
+              <div class="mock-cart-item"><span>Drink ×2</span><span>$8</span></div>
+              <div class="mock-divider"></div>
+              <div class="mock-total"><span>Total</span><span>$41</span></div>
+              <button class="mock-pay-btn">Pay Now →</button>
+            </div>
+          </div>
+        </div>
+        <div class="kitchen-badge">
+          <div class="kitchen-badge-dot"></div>
+          <span>Kitchen Live</span>
+        </div>
+        <div class="takeaway-badge">🥡 Takeaway #12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ────────────────────────────────────────────────── -->
+<div id="stats">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Order Types</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">3</div>
+        <div class="stat-label">User Roles</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Dependencies</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num">$49</div>
+        <div class="stat-label">One-time Only</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ─────────────────────────────────────────────── -->
+<section id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="label">Everything Included</div>
+      <h2>Built for real restaurants</h2>
+      <p>Every feature your team needs — from the cashier to the kitchen — in one WordPress plugin.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🖥️</div>
+        <h3>Smart POS Screen</h3>
+        <p>Product grid with categories, cart management, per-item discounts, and instant change calculation for cashiers.</p>
+      </div>
+      <div class="feature-card featured reveal reveal-delay-1">
+        <div class="feature-icon">👨‍🍳</div>
+        <h3>Kitchen Display</h3>
+        <p>Real-time kitchen screen with three columns: On Hold, Preparing, and Completed. Auto-refreshes every 5 seconds.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🥡</div>
+        <h3>Takeaway Orders</h3>
+        <p>Dedicated takeaway flow with sequential numbering, automatic kitchen ticket, and instant payment.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🪑</div>
+        <h3>Table Management</h3>
+        <p>Select tables for dine-in orders. Add items to existing orders and merge them automatically.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🧾</div>
+        <h3>Print Receipts</h3>
+        <p>Customer receipts and kitchen tickets open automatically for printing. Thermal-printer-friendly layout.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">💳</div>
+        <h3>Payment Methods</h3>
+        <p>Cash, Card, Bank Transfer, and Other. Change calculation shown instantly as cashier types the amount.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔐</div>
+        <h3>Role-Based Access</h3>
+        <p>Cashier role accesses POS and Kitchen. Kitchen Staff role accesses Kitchen only. No overlap.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">📊</div>
+        <h3>Orders Dashboard</h3>
+        <p>Admin page with full order history, date & status filters, and daily revenue summary.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">🌍</div>
+        <h3>Translation Ready</h3>
+        <p>Full .pot file included. Every string is translatable. Works with any WordPress translation workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────────────── -->
+<section id="how">
+  <div class="container">
+    <div class="how-grid">
+      <div>
+        <div class="label reveal">Simple Workflow</div>
+        <h2 style="font-size:clamp(28px,3vw,42px);font-weight:800;margin:12px 0 40px;" class="reveal">From order to kitchen in seconds</h2>
+        <div class="how-steps">
+          <div class="step reveal">
+            <div class="step-num active">1</div>
+            <div class="step-content">
+              <h3>Select table or takeaway</h3>
+              <p>Choose a dine-in table or switch to takeaway mode — number assigned automatically.</p>
+            </div>
+          </div>
+          <div class="step reveal reveal-delay-1">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>Build the cart</h3>
+              <p>Browse products by category, add items, adjust quantities and discounts per item.</p>
+            </div>
+          </div>
+          <div class="step reveal reveal-delay-2">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>Send to kitchen</h3>
+              <p>One click sends the order to the kitchen screen and prints a kitchen ticket automatically.</p>
+            </div>
+          </div>
+          <div class="step reveal reveal-delay-3">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h3>Collect payment</h3>
+              <p>Enter payment method and amount. Change calculated instantly. Receipt prints automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kitchen-mock reveal reveal-delay-2">
+        <div class="kitchen-header">
+          <div class="kitchen-title">Kitchen Display</div>
+          <div class="kitchen-tabs">
+            <div class="kitchen-tab active">All</div>
+            <div class="kitchen-tab">Hold</div>
+            <div class="kitchen-tab">Prep</div>
+          </div>
+        </div>
+        <div class="kitchen-cols">
+          <div>
+            <div class="kitchen-col-head hold">On Hold <span class="kcol-count">2</span></div>
+            <div class="k-card">
+              <div class="k-card-head yellow">
+                <div class="k-card-num">#000018</div>
+                <div class="k-card-table">Table 3</div>
+              </div>
+              <div class="k-card-body">
+                <div class="k-item"><div class="k-qty">×2</div><div class="k-name">Pizza</div></div>
+                <div class="k-item"><div class="k-qty">×1</div><div class="k-name">Salad</div></div>
+              </div>
+            </div>
+            <div class="k-card">
+              <div class="k-card-head yellow">
+                <div class="k-card-num">#000019</div>
+                <div class="k-card-table">Table 5</div>
+              </div>
+              <div class="k-card-body">
+                <div class="k-item"><div class="k-qty">×3</div><div class="k-name">Burger</div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="kitchen-col-head prep">Preparing <span class="kcol-count">1</span></div>
+            <div class="k-card">
+              <div class="k-card-head blue">
+                <div class="k-card-num">#000020</div>
+                <div class="k-card-table">Takeaway #4</div>
+              </div>
+              <div class="k-card-body">
+                <div class="k-item"><div class="k-qty">×4</div><div class="k-name">Pasta</div></div>
+              </div>
+              <button class="k-done-btn">✓ Done</button>
+            </div>
+          </div>
+          <div>
+            <div class="kitchen-col-head done">Completed <span class="kcol-count">1</span></div>
+            <div class="k-card">
+              <div class="k-card-head green">
+                <div class="k-card-num">#000017</div>
+                <div class="k-card-table">Takeaway #3</div>
+              </div>
+              <div class="k-card-body">
+                <div class="k-item"><div class="k-qty">×2</div><div class="k-name">Cake</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROLES ─────────────────────────────────────────────────── -->
+<section id="roles">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="label">Access Control</div>
+      <h2>Right access for every role</h2>
+      <p>Three user roles with clear permission boundaries. Staff only see what they need.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card admin reveal">
+        <span class="role-emoji">⚙️</span>
+        <h3>Administrator</h3>
+        <p>Full access to all plugin features including settings, orders, and both screens.</p>
+        <div class="role-perms">
+          <div class="perm yes"><div class="perm-icon">✓</div> POS Cashier Screen</div>
+          <div class="perm yes"><div class="perm-icon">✓</div> Kitchen Display</div>
+          <div class="perm yes"><div class="perm-icon">✓</div> Admin Settings & Orders</div>
+        </div>
+      </div>
+      <div class="role-card cashier reveal reveal-delay-1">
+        <span class="role-emoji">💵</span>
+        <h3>Cashier</h3>
+        <p>Takes orders, processes payments, and can also monitor the kitchen display screen.</p>
+        <div class="role-perms">
+          <div class="perm yes"><div class="perm-icon">✓</div> POS Cashier Screen</div>
+          <div class="perm yes"><div class="perm-icon">✓</div> Kitchen Display</div>
+          <div class="perm no"><div class="perm-icon">✕</div> Admin Settings</div>
+        </div>
+      </div>
+      <div class="role-card kitchen reveal reveal-delay-2">
+        <span class="role-emoji">👨‍🍳</span>
+        <h3>Kitchen Staff</h3>
+        <p>Views and manages kitchen orders only. Cannot access the cashier POS screen at all.</p>
+        <div class="role-perms">
+          <div class="perm no"><div class="perm-icon">✕</div> POS Cashier Screen</div>
+          <div class="perm yes"><div class="perm-icon">✓</div> Kitchen Display</div>
+          <div class="perm no"><div class="perm-icon">✕</div> Admin Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ───────────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:48px;">
+      <div class="label" style="color:var(--amber)">Simple Pricing</div>
+      <h2 style="color:var(--white)">One price. Everything included.</h2>
+      <p style="color:rgba(255,255,255,.5)">No subscriptions. No hidden fees. Pay once, use forever.</p>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-badge">Regular License</div>
+      <div class="pricing-price">
+        <span class="currency">$</span><span class="amount">49</span><span class="period">one-time</span>
+      </div>
+      <p class="pricing-note">Includes all future updates for this major version</p>
+      <div class="pricing-features">
+        <div class="pricing-feature">Full POS cashier screen</div>
+        <div class="pricing-feature">Kitchen Display System (3-column view)</div>
+        <div class="pricing-feature">Dine-in + Takeaway order types</div>
+        <div class="pricing-feature">Printable customer receipt & kitchen ticket</div>
+        <div class="pricing-feature">Table management with auto-merge</div>
+        <div class="pricing-feature">Role-based access (Cashier + Kitchen Staff)</div>
+        <div class="pricing-feature">Orders dashboard with revenue reports</div>
+        <div class="pricing-feature">Translation-ready (.pot file included)</div>
+        <div class="pricing-feature">Full documentation</div>
+        <div class="pricing-feature">6 months support</div>
+      </div>
+      <div class="pricing-cta">
+        <a href="https://drive.google.com/file/d/1kZTP0h2cIvDThbVSmJI17y3DXDg1sjpo/view?usp=sharing" class="btn btn-amber btn-lg" target="_blank" rel="noopener">
+          Download Now
+        </a>
+        <p class="sub-note">WordPress 6.0+ · PHP 7.4+ · No WooCommerce required</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────────────────────── -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="label">FAQ</div>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does this work without WooCommerce?
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-a"><p>Yes — Restaurant POS is completely standalone. It does not require WooCommerce or any other plugin. It creates its own custom post types and database tables and works directly on any WordPress installation.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How does the kitchen display get updated?
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-a"><p>The kitchen screen polls the server every 5 seconds automatically. No WebSocket or special server configuration is needed — it works on any standard WordPress hosting.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I add multiple tables?
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-a"><p>Yes, you can add as many tables as you need from the WordPress admin under Tables → Add New. There is no limit on the number of tables.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens if a customer adds more items after the first order?
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-a"><p>For dine-in orders, new items are automatically merged into the existing table order. The kitchen receives an updated ticket with the new items. No duplicate orders are created.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does it support multiple currencies?
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-a"><p>Yes. You can set any currency code in the plugin settings (USD, EUR, SAR, EGP, etc.). The currency appears on receipts and the POS screen.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is the plugin translation-ready?
+          <div class="faq-arrow">+</div>
+        </button>
+        <div class="faq-a"><p>Yes. Every string in the plugin is wrapped in WordPress translation functions, and a .pot file is included. You can translate it into any language using Loco Translate or PoEdit.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="label">Get in Touch</div>
+        <h2>We're here to help</h2>
+        <p>Have a question before buying? Need help after purchase? We respond to all messages within 24–48 hours.</p>
+        <div class="contact-links">
+          <a href="mailto:masterbob2030@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-text">
+              <strong>Email Support</strong>
+              <span>masterbob2030@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://codecanyon.net" class="contact-link" target="_blank" rel="noopener">
+            <div class="contact-link-icon">📱</div>
+            <div class="contact-link-text">
+              <strong>+201122715848</strong>
+              <span>whatsapp only</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div style=" display: none" class="contact-form reveal reveal-delay-2">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="pre-sale">Pre-sale Question</option>
+              <option value="support">Technical Support</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+          <div class="form-success" id="formSuccess">✓ Message sent! We'll get back to you within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo">
+        <span>🍽</span>
+        Restaurant POS
+      </a>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 Bahaa Dev. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// FAQ toggle
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Contact form
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('formSuccess').style.display = 'block';
+    e.target.reset();
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+  }, 1200);
+}
+
+// Smooth step hover
+document.querySelectorAll('.step').forEach((step, i) => {
+  step.addEventListener('mouseenter', () => {
+    document.querySelectorAll('.step-num').forEach(n => n.classList.remove('active'));
+    step.querySelector('.step-num').classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
